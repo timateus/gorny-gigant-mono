@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проба: свечение</title>
+<!-- Эффект карточки наблюдений из WATER3D (LocationPage) на фото архива. Сайт не меняет. -->
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:#4b4b48;color:#fff;font:400 14px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:hidden}
+body.white{background:#fff;color:#000}
+#map{position:fixed;inset:0;width:100%;height:100%}
+body.white #map{display:none}
+nav{position:fixed;left:16px;bottom:16px;z-index:3;display:flex;gap:18px}
+button{font:inherit;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#card{position:absolute;top:24px;right:24px;width:min(600px,calc(100% - 32px))}
+@media(max-width:700px){#card{right:16px}}
+#ph{display:block;position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;padding:0;animation:in .9s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+#ph>*{position:absolute;inset:0;width:100%;height:100%;transition:opacity .9s,filter .9s}
+#ph img{object-fit:cover}
+/* u: сколько о снимке неизвестно, 0..1 */
+#halo{transform:scale(1.1);filter:blur(24px) saturate(1.6) brightness(1.1);opacity:calc(.2 + var(--u) * .55);mix-blend-mode:screen}
+#main{filter:contrast(1.2) saturate(1.3) brightness(calc(1 + var(--u) * .14));mix-blend-mode:lighten;opacity:calc(1 - var(--u) * .18);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 var(--core),transparent var(--edge));mask-image:radial-gradient(ellipse at center,#000 var(--core),transparent var(--edge))}
+#grain{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");mix-blend-mode:overlay;opacity:calc(.3 + var(--u) * .65)}
+#leak{background:radial-gradient(ellipse at 40% 30%,rgba(255,240,200,.5),transparent 60%);mix-blend-mode:screen;opacity:calc(var(--u) * .7)}
+/* на белом: края и зерно растворяются в бумагу */
+.white #halo{mix-blend-mode:normal;opacity:calc(.2 + var(--u) * .35)}
+.white #main{mix-blend-mode:normal;opacity:calc(1 - var(--u) * .3)}
+.white #grain{mix-blend-mode:screen;opacity:calc(var(--u) * .9)}
+/* под взглядом проясняется */
+#ph:hover,#ph:focus-visible{--core:78%!important;--edge:100%!important}
+#ph:hover #main,#ph:focus-visible #main{opacity:1;filter:none}
+#ph:hover #halo,#ph:focus-visible #halo{opacity:.25}
+#ph:hover #grain,#ph:focus-visible #grain,#ph:hover #leak,#ph:focus-visible #leak{opacity:0}
+#cap{padding-top:8px;text-shadow:0 0 2px rgba(255,255,255,.6),0 0 14px rgba(255,255,255,.4),0 1px 12px rgba(0,0,0,.55)}
+.white #cap{text-shadow:0 0 14px rgba(0,0,0,.18)}
+#cap b{display:block;font-weight:400;font-size:28px;line-height:1.2}
+@media(prefers-reduced-motion:reduce){#ph{animation:none}#ph>*{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="map" aria-hidden="true"></canvas>
+<div id="card">
+  <button id="ph" aria-label="Следующий снимок"><img id="halo" alt=""><img id="main" alt=""><span id="grain"></span><span id="leak"></span></button>
+  <div id="cap"><b></b><span></span></div>
+</div>
+<nav>
+  <button id="bg-map" aria-pressed="true">на карте</button>
+  <button id="bg-white" aria-pressed="false">на белом</button>
+  <button id="pause" aria-pressed="false">пауза</button>
+</nav>
+
+<script src="../js/geo.js"></script>
+<script>
+// стены памяти и портретов здесь нет намеренно
+const ITEMS = [
+  ["f4_134649", "Класс", "без года, без имён", .9],
+  ["f4_133037", "Очаг из глины", "год и век неясны", .6],
+  ["f4_135301", "«65 лет СССР»", "1982 или 1987", .35],
+  ["iv_garden", "В огороде", "22 октября 2026", .08],
+  ["f4_134204", "Вырезка о дружбе", "без даты, неизвестно, как попала в альбом", .8],
+  ["f3_151403", "Лист", "22 октября 2026", .08],
+]
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches
+const $ = id => document.getElementById(id), ph = $("ph")
+let k = 0, held = false, paused = still
+function show() {
+  const [img, title, note, u] = ITEMS[k]
+  $("halo").src = $("main").src = `../media/${img}.webp`
+  $("main").alt = title
+  ph.style.setProperty("--u", u)
+  ph.style.setProperty("--core", Math.round(72 - u * 52) + "%")
+  ph.style.setProperty("--edge", Math.round(100 - u * 14) + "%")
+  $("cap").firstChild.textContent = title; $("cap").lastChild.textContent = note
+  ph.style.animation = "none"; ph.offsetWidth; ph.style.animation = ""
+}
+const next = () => { k = (k + 1) % ITEMS.length; show() }
+ph.onclick = next
+ph.onpointerenter = () => held = true; ph.onpointerleave = () => held = false
+ph.onfocus = () => held = ph.matches(":focus-visible"); ph.onblur = () => held = false
+setInterval(() => { if (!paused && !held && !document.hidden) next() }, 6000)
+$("pause").setAttribute("aria-pressed", paused)
+$("pause").onclick = () => { paused = !paused; $("pause").setAttribute("aria-pressed", paused) }
+for (const [id, white] of [["bg-map", false], ["bg-white", true]]) $(id).onclick = () => {
+  document.body.classList.toggle("white", white)
+  $("bg-map").setAttribute("aria-pressed", !white); $("bg-white").setAttribute("aria-pressed", white)
+}
+
+// подложка: улицы и дома района в сером
+const map = $("map"), g = map.getContext("2d")
+function draw() {
+  const W = map.width = innerWidth * devicePixelRatio, H = map.height = innerHeight * devicePixelRatio, s = Math.max(W / GEO.W, H / GEO.H)
+  g.setTransform(s, 0, 0, s, (W - GEO.W * s) / 2, (H - GEO.H * s) / 2)
+  g.fillStyle = "#5c5c58"
+  for (let i = 0; i < GEO.b.length; i += 4) g.fillRect(GEO.b[i], GEO.b[i + 1], GEO.b[i + 2], GEO.b[i + 3])
+  g.lineCap = g.lineJoin = "round"
+  const line = (a, w, c) => { g.beginPath(); for (let i = 0; i < a.length; i += 2) g.lineTo(a[i], a[i + 1]); g.lineWidth = w; g.strokeStyle = c; g.stroke() }
+  GEO.streams.forEach(a => line(a, 2, "#363634"))
+  GEO.roads.forEach(([c, a]) => line(a, [1.2, 2.4, 4][c], "#74746f"))
+}
+addEventListener("resize", draw); draw(); show()
+</script>
+</body>
+</html>

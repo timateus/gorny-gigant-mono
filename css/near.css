@@ -1,0 +1,59 @@
+/* «Рядом»: полотно на весь экран под шапкой */
+.page-near{min-height:0}
+.near{position:relative;height:calc(100dvh - var(--nav));overflow:hidden;background:#fff;user-select:none;-webkit-user-select:none}
+.near>canvas{width:100%;height:100%;touch-action:none;cursor:grab}
+.near>canvas:focus,.near>canvas:focus-visible{outline:none}
+
+.near-modes{position:absolute;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;z-index:3;background:#fff;padding:0 6px}
+.near-modes button{min-height:40px;padding:0 10px;font-size:15px;color:#555}
+.near-modes button[aria-pressed=true]{color:#000;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+.near-card{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;visibility:hidden;pointer-events:none;z-index:2}
+.near-card.on{visibility:visible}
+.near-media{width:var(--mw);height:var(--mh);pointer-events:auto;background:#f2f2f2}
+.near-media img,.near-media video{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.near-img{display:block;width:100%;height:100%;cursor:zoom-in}
+.near-snd{width:100%;height:100%;display:grid;grid-template-rows:1fr auto 20px;justify-items:center;align-items:center;gap:6px;padding:14px}
+.near-snd .ic svg{width:44px;height:44px;fill:#000}
+.near-snd canvas{width:80%;height:36px}
+.near-snd .t{font-size:14px;font-variant-numeric:tabular-nums}
+.near-txt{width:100%;height:100%;overflow:auto;display:grid;align-content:center;padding:18px;font-size:16px;user-select:text;-webkit-user-select:text}
+
+.near-info{width:100%;display:grid;justify-items:start;gap:2px;background:#fff;padding:2px 4px 4px;font-size:14px;line-height:1.4;pointer-events:auto;user-select:text;-webkit-user-select:text}
+.near-line{width:100%;display:flex;align-items:start;justify-content:space-between;gap:8px;font-size:16px}
+.near-x{flex:none;width:32px;height:32px;margin:-4px -4px 0 0;display:grid;place-items:center}
+.near-info span{color:#555}
+.near-info p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.near-info a{min-height:32px;display:inline-flex;align-items:center;text-underline-offset:4px}
+
+/* развёрнутый снимок или страница */
+.near-card.big{inset:0!important;width:auto!important;background:#fff;z-index:4;pointer-events:auto;padding:8px}
+.near-card.big .near-media{width:100%;height:100%;background:#fff}
+.near-card.big .near-img{cursor:zoom-out}
+.near-card.big .near-info{display:none}
+
+/* главная: без шапки, на весь экран; на остальных страницах от шапки остаётся только название */
+body.is-home{--nav:0px}
+body.is-home .nav{display:none}
+.nav{height:48px;padding:0 18px}
+.nav .logo{display:flex;font-size:17px;gap:0;min-height:40px;align-items:center}
+body:not(.is-home){--nav:48px}
+
+/* слои внутри главной: поверх полотна, кнопки режимов остаются внизу, панель слоёв поднята над ними */
+.near.lay-on>canvas{visibility:hidden}
+.near-lay{position:absolute;inset:0;z-index:2}
+.near-lay .lay{position:absolute;inset:0;height:auto}
+.near-lay .lay-bar{bottom:calc(46px + env(safe-area-inset-bottom))}
+
+/* кнопки сбоку: слои и рассказ (только на карте) */
+.near-side{position:absolute;left:6px;top:50%;transform:translateY(-50%);display:grid;gap:2px;z-index:3;background:#fff}
+.near-side[hidden],.near-narr[hidden]{display:none}
+.near-side button{min-height:40px;padding:0 8px;font-size:15px;color:#555;text-align:left}
+.near-side button[aria-pressed=true]{color:#000;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+/* рассказ: глава сверху по центру, стрелки по бокам */
+.near-narr{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(520px,calc(100% - 160px));display:grid;grid-template-columns:40px 1fr 40px;align-items:start;z-index:3;background:#fff}
+.near-narr button{width:40px;height:40px;display:grid;place-items:center}
+.near-narr .nt{padding:8px 0;font-size:15px;line-height:1.4}
+.near-narr .nt span{color:#777;font-size:13px;font-variant-numeric:tabular-nums}
+.near-narr .nt p{margin-top:4px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+@media(max-width:700px){.near-narr{width:calc(100% - 100px)}.near-side{top:auto;bottom:56px;transform:none}}

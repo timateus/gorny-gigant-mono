@@ -1,0 +1,58 @@
+/* монохром без декора: удалите эту строку подключения, чтобы вернуть прежний вид */
+:root{
+ --paper:#fff;--paper-2:#f2f2f2;--card:#fff;--ink:#000;--ink-2:#555;--line:#ddd;
+ --apple:#000;--leaf:#000;--sky:#000;--sun:#777;--earth:#444;
+ --serif:"Golos Text",system-ui,sans-serif;--mono:"Golos Text",system-ui,sans-serif;
+ --r:0px;--sh:none;
+}
+/* цвет только у фото и видео; графика и карты чёрно-белые */
+.leaflet-container,svg.map,.tsvg,.ph>svg,.slide>svg,.tpick span svg,.sw,.gdot,.bt i,.dots,#wh,.legend,.ebar,.viz,mark{filter:grayscale(1)}
+.ev .cap b,.lane,.sl .label{color:#000}
+.dcard.off{filter:none}
+body{background:#fff}
+.nav{background:#fff;backdrop-filter:none}
+*,*::before,*::after{border-radius:0!important;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+/* круглыми остаются только точки на картах и портреты */
+.pmk,.cam,.person .ph,.phd .ph{border-radius:50%!important}
+.label,.stages li{letter-spacing:0;text-transform:none}
+.reveal{opacity:1;transform:none}
+.stamp,.qcard{transform:none}
+.tape,.help,.grain{display:none!important}
+.stile{padding:0;border:0;gap:6px}
+.stile:hover,.icard:hover,.dcard:hover,.acard:hover,.lcard:hover{transform:none}
+.stile.on b,.person.on b,.tpick input:checked+span b{text-decoration:underline;text-underline-offset:4px}
+.card.sdet{border:0}
+.icard{grid-template-columns:72px 1fr}
+.hero2{grid-template-columns:1fr}
+@media(max-width:1180px) and (min-width:981px){.logo{display:none}}
+
+/* без рамок */
+*:not(.pmk,.cam,.cbar span),*::before,*::after{border-color:transparent!important}
+.tsearch,.asearch,.tagbox,select,.fld input,.fld select,.fld textarea,.drop,.chip:not([aria-pressed=true],[aria-selected=true]),.ib{background:#f2f2f2}
+.btn.ghost{text-decoration:underline;text-underline-offset:4px}
+.icard,.person,.gtabs button{padding-left:0;padding-right:0}
+.gtabs button[aria-selected=true] b{text-decoration:underline;text-underline-offset:4px}
+.pad{padding-left:0;padding-right:0}
+/* без заголовков: остаются только для экранных читалок */
+.phead>div:first-child,.sechead,.hero2 h1,.cta h2,.sdet h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);flex:none!important}
+.hero2 .row2{display:none}
+.hero2{padding:0}
+.phead{justify-content:flex-end}
+.cta{justify-content:center}
+
+/* поверхности: фото пиксель-отсортированы (canvas поверх img), оригинал открывается по наведению */
+.psort{display:block;position:relative;font-style:normal}
+.psort>img{opacity:0}
+.psort>canvas{position:absolute;top:0;left:0}
+.psort.orig>img{opacity:1}
+.psort.orig>canvas{visibility:hidden}
+
+/* поверхности: сетка без подписей; выбранное фото отмечено чертой снизу */
+.stile{display:block;position:relative;background:none}
+.sgrid{row-gap:18px}
+.stile.on::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:3px;background:#000}
+
+/* аудиокарта: карта, волна, спектрограмма на одном экране */
+.amx{display:grid;gap:12px;padding-top:16px;padding-bottom:16px;height:calc(100dvh - var(--nav));min-height:560px;grid-template-rows:minmax(0,1fr) 90px 170px;grid-template-columns:minmax(0,1fr)}
+.amx-map{min-height:0}
+.amx-wave,.amx-spec{width:100%;height:100%;min-width:0}

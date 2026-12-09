@@ -1,0 +1,12 @@
+/* главная: один артефакт на пустом листе */
+.page-home .rnd{display:flex;flex-direction:column;align-items:center;gap:20px;height:calc(100dvh - 80px);padding:20px 18px 24px}
+.rnd-stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;container-type:size}
+.rnd-a{display:block;color:inherit;text-decoration:none}
+.rnd-a.pic{display:flex;max-width:100%;max-height:100%}
+.rnd-a.pic img,.rnd-a.pic video{display:block;max-width:100cqw;max-height:100cqh}
+.rnd-a.pic video{width:100cqw;height:100cqh;object-fit:contain}
+.rnd-a.txt{max-width:24ch;max-height:100%;overflow:auto;font-size:clamp(24px,4vw,44px);line-height:1.25;text-align:center;text-wrap:balance}
+.rnd-snd{display:flex;align-items:center;gap:20px;width:min(720px,100%)}
+.rnd-a.wave{flex:1;min-width:0}
+.rnd-a.wave .viz{display:block;width:100%;height:160px}
+.rnd-next{flex:none;font-size:17px;padding:8px 16px}

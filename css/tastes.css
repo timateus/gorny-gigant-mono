@@ -1,0 +1,47 @@
+/* вкусы: два притяжения. На кухне — прямой шрифт слева, в молекулах — моноширинный справа */
+.tpk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin-bottom:34px}
+.tpk button{font-size:19px;padding:4px 0}
+.tpk button.nw{color:#aaa}
+.tpk button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+.pull{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) minmax(0,1fr);gap:0 28px;align-items:start;min-height:540px}
+.pside h3{font:400 14px/1 "Golos Text",system-ui,sans-serif;color:#777;margin:0 0 18px}
+.pside ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pside li{min-height:42px;display:flex;align-items:center;font-size:calc(17px + var(--k) * 15px);line-height:1.1}
+.pside li>*{font:inherit;text-align:inherit;overflow-wrap:anywhere}
+.pside.kitchen{text-align:right}
+.pside.kitchen li{justify-content:flex-end;padding-right:calc((1 - var(--k)) * 38%)}
+.pside.molecules li{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:calc(15px + var(--k) * 12px);padding-left:calc((1 - var(--k)) * 38%)}
+/* общее для обоих списков подчёркнуто */
+.pside .both{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.pside button{cursor:pointer}
+.pside button:hover,.pside .hot{background:#000;color:#fff}
+.pside i{display:block;height:2px;max-width:100%;background:#ddd}
+
+.pmid{display:grid;justify-items:center;align-content:start;gap:12px;text-align:center}
+.pmid .pphoto{width:100%;padding:0}
+.pmid .ph{display:block;aspect-ratio:4/5}
+.pmid h2{font-size:clamp(34px,4.4vw,58px);line-height:1;margin:0 0 6px;overflow-wrap:anywhere}
+.pull.none .pmid{align-self:center}
+.pull.none .pmid h2{color:#aaa}
+.pnone{font-size:15px;color:#777}
+.pmaybe{display:flex;gap:22px}
+.pmaybe button,.pdish{text-decoration:underline;text-underline-offset:4px}
+.pdish{font-size:14px;color:#777}
+.pull.wrong .pside li,.pull.wrong .pmid h2{text-decoration:line-through;color:#999}
+.pull.wrong .pside .both{text-decoration:line-through}
+
+.tcredit{margin:48px 0 0;text-align:center;font-size:12px}
+.tcredit a{color:#999;text-decoration:none}
+
+@media(max-width:760px){
+ .tpk{gap:4px 18px;margin-bottom:22px}.tpk button{font-size:17px}
+ .pull{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 16px;min-height:0}
+ .pmid{grid-column:1/-1;grid-row:1}
+ .pmid .ph{aspect-ratio:16/9}
+ .pside{grid-row:2}
+ .pside li{min-height:38px;font-size:calc(15px + var(--k) * 6px);hyphens:auto}
+ .pside.molecules li{font-size:calc(13px + var(--k) * 5px)}
+ .pside.kitchen li{padding-right:calc((1 - var(--k)) * 18%)}
+ .pside.molecules li{padding-left:calc((1 - var(--k)) * 12%)}
+}

@@ -1,0 +1,15 @@
+/* история по шагам: карта на весь экран, карточки едут поверх */
+.st-map{position:sticky;top:var(--nav);height:calc(100dvh - var(--nav));z-index:0;background:#eee}
+.st-steps{position:relative;z-index:1;margin-top:calc(var(--nav) - 100dvh);pointer-events:none}
+.st-step{min-height:calc(100dvh - var(--nav));display:flex;align-items:center;padding:24px 36px;scroll-margin-top:var(--nav)}
+.st-card{pointer-events:auto;width:min(400px,100%);background:#fff;padding:22px;display:grid;gap:12px;justify-items:start;opacity:.35;transition:opacity .3s}
+.st-step.on .st-card{opacity:1}
+.st-when,.st-by{font-size:14px;color:#555}
+.st-line{font-size:26px;line-height:1.25;text-wrap:balance}
+.st-card img{width:100%;max-height:34dvh;object-fit:cover}
+@media(max-width:760px){
+ .st-step{align-items:flex-end;padding:12px}
+ .st-card{width:100%;padding:16px}
+ .st-line{font-size:21px}
+ .st-card img{max-height:20dvh}
+}
